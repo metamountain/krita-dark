@@ -1,6 +1,6 @@
 # Krita Dark
 
-A very dark, low-contrast, pure-greyscale theme for Krita (darker than Photoshop's darkest), plus a plugin that dims Krita's bright white icons.
+A very dark, low-contrast, pure-greyscale theme for Krita , plus a plugin that dims Krita's bright white icons.
 
 [![Krita with the Photoshop Dark theme - click to enlarge](docs/screenshot.jpg)](docs/screenshot-full.jpg)
 
