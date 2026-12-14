@@ -1,6 +1,6 @@
 # Asks how dark the icons and brush presets should be. Double-click SETTINGS.bat.
 $f = Join-Path $env:APPDATA 'krita\dark_icons.json'
-$default = @{ icon_dim = 120; preset_dim = 120 }
+$default = @{ icon_dim = 60; preset_dim = 70 }
 $cfg = @{ icon_dim = $default.icon_dim; preset_dim = $default.preset_dim }
 if (Test-Path $f) { try { (Get-Content $f -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $cfg[$_.Name] = [int]$_.Value } } catch {} }
 

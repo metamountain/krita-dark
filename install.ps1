@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 function Say($t, $c = 'White') { Write-Host $t -ForegroundColor $c }
 try {
   $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-  if (-not (Test-Path "$here\color-schemes\PhotoshopDark.colors") -or -not (Test-Path "$here\pykrita\dark_icons")) {
+  if (-not (Test-Path "$here\color-schemes\GraphiteDark.colors") -or -not (Test-Path "$here\pykrita\dark_icons")) {
     throw "Files are missing. Unzip the WHOLE zip first (right-click > Extract All), then run INSTALL.bat from the unzipped folder."
   }
   # 1. Krita must be closed, otherwise it overwrites our settings on exit.
@@ -59,13 +59,13 @@ try {
   for ($j = 0; $j -lt $first; $j++) { if ($lines[$j] -like 'canvasBorderColor=*') { $lines[$j] = 'canvasBorderColor=0,0,0'; $hit = $true } }
   if (-not $hit) { $lines.Insert(0, 'canvasBorderColor=0,0,0') }
   if ($withPlugin) { Set-Key 'python' 'enable_dark_icons' 'true' }
-  Set-Key 'theme' 'Theme' 'Photoshop Dark'
+  Set-Key 'theme' 'Theme' 'Graphite Dark'
   # standard darkness values; never overwrite what the user chose with SETTINGS.bat
   $cfgFile = Join-Path $data 'dark_icons.json'
-  if ($withPlugin -and -not (Test-Path $cfgFile)) { '{ "icon_dim": 120, "preset_dim": 120 }' | Set-Content $cfgFile -Encoding UTF8 }
+  if ($withPlugin -and -not (Test-Path $cfgFile)) { '{ "icon_dim": 60, "preset_dim": 70 }' | Set-Content $cfgFile -Encoding UTF8 }
   Set-Content $rc $lines -Encoding UTF8
   # 6. Verify.
-  $ok = (Test-Path "$data\color-schemes\PhotoshopDark.colors") -and (-not $withPlugin -or ((Test-Path "$data\pykrita\dark_icons\__init__.py") -and (Test-Path "$data\pykrita\dark_icons.desktop") -and ((Get-Content $rc) -contains 'enable_dark_icons=true')))
+  $ok = (Test-Path "$data\color-schemes\GraphiteDark.colors") -and (-not $withPlugin -or ((Test-Path "$data\pykrita\dark_icons\__init__.py") -and (Test-Path "$data\pykrita\dark_icons.desktop") -and ((Get-Content $rc) -contains 'enable_dark_icons=true')))
   if (-not $ok) { throw 'Verification failed - something was not copied.' }
   Say ''
   Say 'DONE. Everything installed. Now start Krita.' Green

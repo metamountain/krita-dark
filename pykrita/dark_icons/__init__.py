@@ -8,11 +8,11 @@ from PyQt6.QtCore import QObject, QEvent, QSize, QTimer, Qt
 from PyQt6.QtGui import QAction, QColor, QIcon, QPainter, QPixmap
 from PyQt6.QtWidgets import QAbstractButton, QAbstractItemView, QApplication, QWidget
 
-DIM = 120
+DIM = 60
 # Brush preset thumbnails ship with a light grey/white background. Darkening
 # the preset lists keeps their colors but turns the background dark.
 DIM_PRESETS = True
-PRESET_DIM = 120  # 0 = untouched, 255 = black
+PRESET_DIM = 70  # 0 = untouched, 255 = black
 PRESET_VIEWS = ("KisResourceItemListView",)
 SIZES = (16, 22, 24, 32, 48, 64)
 _FLAG = "_dark_icons_done"
@@ -34,7 +34,7 @@ def _load_settings():
 _load_settings()
 # Window title bar / frame (Windows 11 only). RGB.
 FRAME_COLOR = (15, 15, 15)
-FRAME_TEXT = (118, 118, 118)
+FRAME_TEXT = (178, 178, 178)
 
 
 def _color_frame(widget):
